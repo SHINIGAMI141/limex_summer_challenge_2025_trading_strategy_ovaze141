@@ -43,13 +43,15 @@ Hourly RSI > 60
 
 Exit Criteria
 
+OCO exit orders placed at the same time as trade entry:
+
 Stop-loss: Exit full position at -5%.
 
-Profit target:
+Profit target: Sell 50% at +8% gain.
 
-Sell 50% at +8% gain.
+Trailing stop (after partial profit):
 
-Trail remaining 50%: exit if close of a 30-min candle falls below EMA 20.
+API alert triggered when the close of a 30-min candle fell below EMA-20, used to exit the remaining 50%.
 
 5. Implementation & Tracking
 
@@ -108,11 +110,15 @@ Emphasized the importance of balancing returns with volatility control.
 
 9. Future Improvements
 
-Apply systematic position sizing and risk parity earlier.
+Backtest multiple RSI thresholds and EMA periods: Optimize entry and exit parameters for different market conditions.
 
-Extend validation across different market conditions.
+Implement volatility-adjusted trailing stops: Use ATR or other volatility metrics to make exits adaptive.
 
-Make more detailed trade logs.
+Apply systematic position sizing and risk parity earlier: Allocate capital based on risk, not just returns, to improve Sharpe ratio from the start.
+
+Extend validation across different market conditions: Test strategy robustness in trending, sideways, and volatile markets.
+
+Make more detailed trade logs: Record additional metrics such as intraday price action, entry/exit times, partial exits, and trailing stop triggers to allow deeper analysis and strategy refinement.
 
 10. References
 
